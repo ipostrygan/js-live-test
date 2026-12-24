@@ -3,7 +3,11 @@
 //    Expected: When I went to the mall I bought a pair of shoes.
 var sentence = 'When i went to the mall i bought a pair of shoes.';
 
-
+const newSentence = sentence.replaceAll(" i ", " I ")
+console.log(newSentence)
 // 2. Count how many times the letter a appears in the text below. Count both upper and lower case A's.
 //    Expected: 13
 var text = 'A lazy cat sat on a warm mat and Anna ate an apple.';
+
+const numberOfOccurrences = text.split('').filter((char) => char.toLowerCase() === "a").length
+console.log(numberOfOccurrences)

@@ -24,13 +24,23 @@ var crayola1990 = [
     'Tickle Me Pink',
     'Pink  Sherbert',
     'Jazzberry Jam',
+    'TICKLE ME PINK',
     'Granny Smith Apple',
     'Mango Tango',
     'TICKLE ME PINK',
 ];
 
 function slugify(names) {
-    // TODO
+  const slugifiedNames = names.map((name) =>
+    name.toLowerCase().trim().split(' ').filter((value) => value).join('-').replaceAll('\'', '')
+  )
+  const usedNames = new Map()
+  const slugsWithSuffix = slugifiedNames.map((name) => {
+    const count = (usedNames.get(name) ?? 0) + 1
+    usedNames.set(name, count)
+    return count === 1 ? name : `${name}-${count}`
+  })
+  return slugsWithSuffix
 }
 
 console.log(slugify(crayola1990));
