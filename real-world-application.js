@@ -34,9 +34,9 @@ function slugify(names) {
   const slugifiedNames = names.map((name) =>
     name.toLowerCase().trim().split(' ').filter((value) => value).join('-').replaceAll('\'', '')
   )
-  const usedNames = new Map()
+  const usedNames = new Map() // for storing slug occurrences
   const slugsWithSuffix = slugifiedNames.map((name) => {
-    const count = (usedNames.get(name) ?? 0) + 1
+    const count = (usedNames.get(name) ?? 0) + 1 // incremeting the count if slug is already stored in map
     usedNames.set(name, count)
     return count === 1 ? name : `${name}-${count}`
   })
